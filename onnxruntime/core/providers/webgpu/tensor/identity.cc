@@ -14,7 +14,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     1, 12,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("T", WebGpuSupportedNumberTypes())
+        .TypeConstraint("T", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -24,7 +24,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     13, 13,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("T", WebGpuSupportedNumberTypes())
+        .TypeConstraint("T", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -34,7 +34,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     14, 15,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -44,7 +44,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     16, 18,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -54,7 +54,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     19, 20,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -64,7 +64,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     21, 22,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -74,7 +74,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     23, 23,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -84,7 +84,7 @@ ONNX_OPERATOR_VERSIONED_KERNEL_EX(
     24, 24,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 
@@ -94,7 +94,7 @@ ONNX_OPERATOR_KERNEL_EX(
     25,
     kWebGpuExecutionProvider,
     (*KernelDefBuilder::Create())
-        .TypeConstraint("V", WebGpuSupportedNumberTypes())
+        .TypeConstraint("V", WebGpuSupportedNumberUint8Int8Types())
         .Alias(0, 0),
     Identity);
 

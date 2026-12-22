@@ -12,10 +12,14 @@ namespace webgpu {
 
 class PadProgram final : public Program<PadProgram> {
  public:
-  PadProgram(const Mode mode, bool dim_value_zero, bool is_float16) : Program<PadProgram>{"Pad"},
-                                                                      mode_{mode},
-                                                                      dim_value_zero_{dim_value_zero},
-                                                                      is_float16_{is_float16} {}
+  PadProgram(const Mode mode, bool dim_value_zero, bool is_float16,
+             bool is_packed_byte = false, int rank = 0)
+      : Program<PadProgram>{"Pad"},
+        mode_{mode},
+        dim_value_zero_{dim_value_zero},
+        is_float16_{is_float16},
+        is_packed_byte_{is_packed_byte},
+        rank_{rank} {}
 
   Status GenerateShaderCode(ShaderHelper& sh) const override;
 
@@ -24,9 +28,13 @@ class PadProgram final : public Program<PadProgram> {
                                           {"constant_value", ProgramUniformVariableDataType::Uint32});
 
  private:
+  Status GeneratePackedByteShaderCode(ShaderHelper& sh) const;
+
   Mode mode_;
   bool dim_value_zero_;
   bool is_float16_;
+  bool is_packed_byte_;
+  int rank_;
 };
 
 class Pad final : public PadBase, public WebGpuKernel {

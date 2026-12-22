@@ -37,8 +37,22 @@ using SupportedNumberBoolAndUint8Types =
         bool,
         uint8_t>;
 
+using SupportedNumberUint8Int8Types =
+    TypeList<
+        float,
+        MLFloat16,
+        int32_t,
+        uint32_t,
+        uint8_t,
+        int8_t>;
+
 inline const std::vector<MLDataType>& WebGpuSupportedNumberTypes() {
   static const std::vector<MLDataType> supportedDataTypes = BuildKernelDefConstraintsFromTypeList<SupportedNumberTypes>();
+  return supportedDataTypes;
+}
+
+inline const std::vector<MLDataType>& WebGpuSupportedNumberUint8Int8Types() {
+  static const std::vector<MLDataType> supportedDataTypes = BuildKernelDefConstraintsFromTypeList<SupportedNumberUint8Int8Types>();
   return supportedDataTypes;
 }
 
